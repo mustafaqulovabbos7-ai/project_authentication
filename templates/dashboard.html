@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boshqaruv paneli</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="card card-wide">
+        <div class="top-bar">
+            <h1>Xush kelibsiz, {{ request.user.username }}!</h1>
+            <a href="{% url 'myregisterapp:logout' %}" class="btn btn-danger">Chiqish</a>
+        </div>
+        <p class="subtitle">Sessiya muvaffaqiyatli faollashtirildi va himoyalangan sahifadasiz.</p>
+
+        <div class="info-box">
+            <p><strong>Foydalanuvchi ID:</strong> {{ request.user.id }}</p>
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <p><strong>Holati:</strong> Tizimga kirgan (Authenticated)</p>
+        </div>
+    </div>
+</body>
+</html>
